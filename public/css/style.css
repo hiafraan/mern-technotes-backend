@@ -1,0 +1,227 @@
+/* =============== */
+/* CSS RESET & BASE */
+/* =============== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Remove default list styles */
+ol,
+ul {
+  list-style: none;
+}
+
+/* Remove default link styling */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Responsive media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============= */
+/* ROOT VARIABLES */
+/* ============= */
+:root {
+  /* Font families with fallbacks */
+  --font-primary: "Poppins", system-ui, sans-serif;
+  --font-secondary: "Ubuntu", system-ui, sans-serif;
+
+  /* Color system in HSL (easier to manipulate) */
+  --color-primary-h: 210;
+  --color-primary-s: 64%;
+  --color-primary-l: 32%;
+  --color-special: hsl(
+    var(--color-primary-h),
+    var(--color-primary-s),
+    var(--color-primary-l)
+  );
+  --color-background: #414141;
+  --color-hover: hsl(
+    var(--color-primary-h),
+    var(--color-primary-s),
+    calc(var(--color-primary-l) + 10%)
+  );
+
+  /* Typography */
+  --text-base-size: 62.5%; /* 1rem = 10px for easier calculations */
+  --line-height: 1.6;
+
+  /* Spacing system */
+  --space-unit: 1rem;
+  --space-xxs: calc(0.25 * var(--space-unit));
+  --space-xs: calc(0.5 * var(--space-unit));
+  --space-sm: calc(0.75 * var(--space-unit));
+  --space-md: calc(1.25 * var(--space-unit));
+  --space-lg: calc(2 * var(--space-unit));
+  --space-xl: calc(3.25 * var(--space-unit));
+
+  /* Border radius */
+  --radius-sm: 0.4rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.6rem;
+}
+
+/* ========== */
+/* BASE STYLES */
+/* ========== */
+html {
+  font-size: var(--text-base-size);
+  scroll-behavior: smooth;
+
+  /* Prevent font size inflation on mobile */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* Smooth scrolling for targets */
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  line-height: var(--line-height);
+  font-family: var(--font-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================== */
+/* TYPOGRAPHY SYSTEM */
+/* ================== */
+/* Using clamp() for fluid responsive typography */
+/* Format: clamp(min, preferred, max) */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 2rem + 2vw, 4rem);
+}
+h2 {
+  font-size: clamp(2rem, 1.8rem + 1.5vw, 3.2rem);
+}
+h3 {
+  font-size: clamp(1.8rem, 1.6rem + 1.2vw, 2.8rem);
+}
+h4 {
+  font-size: clamp(1.6rem, 1.4rem + 1vw, 2.4rem);
+}
+h5 {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 2rem);
+}
+h6 {
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.8rem);
+}
+
+p,
+li,
+button,
+label,
+input,
+a {
+  font-size: clamp(1.4rem, 1.2rem + 0.5vw, 1.6rem);
+  line-height: var(--line-height);
+}
+
+/* ============== */
+/* UTILITY CLASSES */
+/* ============== */
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-hover);
+  outline-offset: 3px;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ================ */
+/* LAYOUT UTILITIES */
+/* ================ */
+.flex {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* ============= */
+/* MEDIA QUERIES */
+/* ============= */
+/* Using em units for better browser zoom support */
+/* Breakpoints based on https://www.freecodecamp.org/news/css-media-queries-breakpoints-media-types-standard-resolutions-and-more/ */
+
+/* Small (sm) - mobile landscape & small tablets */
+@media (min-width: 36em) {
+  /* 576px */
+}
+
+/* Medium (md) - tablets */
+@media (min-width: 48em) {
+  /* 768px */
+}
+
+/* Large (lg) - laptops */
+@media (min-width: 62em) {
+  /* 992px */
+}
+
+/* Extra large (xl) - desktops */
+@media (min-width: 75em) {
+  /* 1200px */
+}
+
+/* XXL - large desktops */
+@media (min-width: 87.5em) {
+  /* 1400px */
+}
+
+/* ==================== */
+/* PREFERS-REDUCED-MOTION */
+/* ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RepairTrack API | Complete Documentation</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      .api-header {
+        background-color: var(--color-special);
+        color: white;
+        padding: var(--space-xl) 0;
+        text-align: center;
+      }
+
+      .error-page {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .error-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: var(--space-xl);
+      }
+
+      .error-code {
+        font-size: clamp(8rem, 15vw, 12rem);
+        font-weight: 700;
+        color: var(--color-special);
+        line-height: 1;
+        margin-bottom: var(--space-lg);
+      }
+
+      .error-message {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: var(--space-md);
+      }
+
+      .btn-primary {
+        display: inline-block;
+        padding: var(--space-md) var(--space-lg);
+        background-color: var(--color-special);
+        color: white;
+        border-radius: var(--radius-md);
+        font-weight: 500;
+        margin-top: var(--space-lg);
+      }
+    </style>
+  </head>
+  <body>
+    <body class="error-page">
+      <header class="api-header">
+        <div class="container">
+          <h1>RepairTrack API Documentation</h1>
+          <p style="margin-top: var(--space-md); font-size: var(--header1)">
+            Complete Endpoint Reference
+          </p>
+        </div>
+      </header>
+
+      <main class="error-content">
+        <div class="error-code">404</div>
+        <h2 class="error-message">Page Not Found</h2>
+        <p>The requested resource could not be found</p>
+        <a href="/" class="btn-primary">Return to API Documentation</a>
+      </main>
+    </body>
+
+    <footer
+      style="
+        background: var(--color-special);
+        color: white;
+        padding: var(--space-lg);
+        text-align: center;
+      "
+    >
+      <div class="container">
+        <p>RepairTrack API v1.0</p>
+        <p style="margin-top: var(--space-sm)">
+          API Base URL: <code>https://api.repairtrack.example.com/v1</code>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
